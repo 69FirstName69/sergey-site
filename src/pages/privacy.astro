@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Политика конфиденциальности — SERGEY"
+  description="Шаблон политики конфиденциальности. Проверит юрист. Сайт не собирает персональные данные."
+>
+  <section class="privacy">
+    <div class="container">
+      <h1>Политика конфиденциальности</h1>
+
+      <p class="notice">
+        Шаблон. <strong>[ПРОВЕРИТ ЮРИСТ]</strong>. Финальная редакция — на этапе Э3
+        (cookie-notice, Метрика, RUM, 152-ФЗ).
+      </p>
+
+      <p>
+        На текущей версии сайта персональные данные не собираются и не хранятся: форма
+        обратной связи отсутствует, отправка заявок происходит через внешние сервисы
+        (Telegram, email) по инициативе пользователя.
+      </p>
+
+      <p>
+        Контакты для обращений по вопросам персональных данных:
+        <a href="mailto:sereoenely777@gmail.com">sereoenely777@gmail.com</a>,
+        <a href="https://t.me/sergey_oc" target="_blank" rel="noopener noreferrer">Telegram</a>.
+      </p>
+
+      <p>
+        <a href={import.meta.env.BASE_URL}>← На главную</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy {
+    padding-block: clamp(4rem, 10vw, 7rem) 4rem;
+  }
+
+  .privacy h1 {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .privacy p {
+    max-width: 68ch;
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .privacy .notice {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: 12px;
+    background: var(--color-panel);
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+  }
+
+  .privacy .notice strong {
+    color: var(--color-accent-text);
+  }
+</style>
