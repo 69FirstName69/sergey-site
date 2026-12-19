@@ -1,0 +1,181 @@
+---
+interface Stat {
+  value: string;
+  countUp?: number;
+  label: string;
+}
+
+const stats: Stat[] = [
+  { value: '3', countUp: 3, label: 'концепта в портфолио' },
+  { value: '2–3', label: 'проекта в месяц' },
+  { value: '30', countUp: 30, label: 'дней поддержки' },
+  { value: '2', countUp: 2, label: 'круга правок' },
+];
+
+interface Guarantee {
+  title: string;
+  desc: string;
+}
+
+const guarantees: Guarantee[] = [
+  { title: 'Концепт до оплаты', desc: 'Показываю первый экран и концепт до основной оплаты.' },
+  { title: 'Не понравился концепт', desc: 'Расходимся без обязательств и штрафов.' },
+  { title: 'Фикс смета и срок', desc: 'Фиксирую в переписке до старта.' },
+  { title: '2 круга правок', desc: 'Включены в стоимость.' },
+  { title: '30 дней поддержки', desc: 'После сдачи — месяц поддержки.' },
+  { title: 'Исходники и доступы', desc: 'Передаю клиенту всё.' },
+];
+---
+
+<section id="guarantees" class="guarantees" aria-labelledby="guarantees-title">
+  <div class="container">
+    <header class="guarantees__head">
+      <p class="guarantees__eyebrow">Гарантии</p>
+      <h2 id="guarantees-title" class="guarantees__title">Что входит в работу</h2>
+    </header>
+
+    <dl class="guarantees__stats">
+      {stats.map((s) => (
+        <div class="stat">
+          <dt class="stat__label">{s.label}</dt>
+          <dd class="stat__value" data-count-up={s.countUp ? String(s.countUp) : undefined}>
+            {s.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <ul class="guarantees__grid">
+      {guarantees.map((g) => (
+        <li class="guarantee">
+          <h3 class="guarantee__title">{g.title}</h3>
+          <p class="guarantee__desc">{g.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .guarantees {
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .guarantees__head {
+    max-width: 62ch;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .guarantees__eyebrow {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .guarantees__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .guarantees__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+    padding: 0;
+  }
+
+  @media (min-width: 768px) {
+    .guarantees__stats {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.4rem;
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .stat__value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat__label {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .guarantees__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .guarantees__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .guarantees__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .guarantee {
+    padding: 1.25rem;
+    border-radius: 14px;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-subtle);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      background var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .guarantee:hover {
+      border-color: var(--color-border-default);
+      background: var(--color-raised);
+    }
+  }
+
+  .guarantee__title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .guarantee__desc {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+  }
+</style>

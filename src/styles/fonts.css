@@ -1,5 +1,12 @@
-@import '@fontsource-variable/golos-text';
-@import '@fontsource-variable/unbounded';
-@import '@fontsource-variable/jetbrains-mono';
+/* Unbounded — variable, с кириллицей (используется в H1) */
+@import '@fontsource-variable/unbounded/wght.css';
+
+/* Golos Text — variable, body */
+@import '@fontsource-variable/golos-text/wght.css';
+
+/* JetBrains Mono — variable, mono */
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* Literata — статический, editorial (один блок) */
 @import '@fontsource/literata/400.css';
 @import '@fontsource/literata/600.css';

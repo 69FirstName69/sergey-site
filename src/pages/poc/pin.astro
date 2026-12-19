@@ -1,0 +1,187 @@
+---
+import PocLayout from '../../layouts/PocLayout.astro';
+---
+
+<PocLayout title="PoC P6 — Pin + scrub">
+  <h1>P6 — Pin + scrub</h1>
+  <p class="lead">
+    GSAP ScrollTrigger <code>pin</code> 250%, <code>scrub: 0.6</code>, Lenis sync. Только desktop
+    (<code>min-width: 1024px</code>); mobile и <code>prefers-reduced-motion</code> — без pin.
+  </p>
+
+  <div class="inp-test">
+    <button id="inp-test-btn" type="button">
+      Кликни сюда или нажми любую клавишу — тест INP
+    </button>
+    <span id="inp-test-result" class="inp-test-result" aria-live="polite"></span>
+  </div>
+
+  <section class="spacer">Скролл вниз</section>
+
+  <section id="pin-section" class="pin-section">
+    <div class="pin-inner">
+      <h2>Pin-секция</h2>
+      <p>Блок пинится на 250% высоты вьюпорта. Скролл-прогресс управляет анимацией.</p>
+    </div>
+  </section>
+
+  <section class="spacer">Конец стенда</section>
+
+  <pre id="poc-metrics-output" class="metrics" aria-live="polite"></pre>
+
+  <style>
+    .lead {
+      max-width: 68ch;
+      color: var(--color-text-secondary);
+    }
+
+    .inp-test {
+      margin-block: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .inp-test button {
+      padding: 0.85rem 1.25rem;
+      background: var(--color-cta-bg);
+      color: var(--color-cta-text);
+      border: none;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--duration-micro) var(--ease-out);
+    }
+
+    .inp-test button:hover {
+      background: var(--color-accent-hover);
+      color: var(--color-cta-text);
+    }
+
+    .inp-test button:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    .inp-test-result {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    .spacer {
+      min-height: 80vh;
+      display: grid;
+      place-items: center;
+      color: var(--color-text-secondary);
+    }
+
+    .pin-section {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--color-panel);
+      border-block: 1px solid var(--color-border-subtle);
+    }
+
+    .pin-inner {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .pin-inner h2 {
+      font-family: var(--font-display);
+      margin: 0 0 1rem;
+    }
+
+    .metrics {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid var(--color-border-default);
+      border-radius: 12px;
+      background: var(--color-inset);
+      color: var(--color-text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+  </style>
+
+  <script>
+    import { startPocMetrics } from '../../scripts/poc-metrics';
+    import gsap from 'gsap';
+    import ScrollTrigger from 'gsap/ScrollTrigger';
+    import Lenis from 'lenis';
+    import 'lenis/dist/lenis.css';
+
+    startPocMetrics('poc-metrics-output');
+
+    // INP test: a guaranteed discrete interaction with an interactionId.
+    const inpResult = document.getElementById('inp-test-result');
+    const inpButton = document.getElementById('inp-test-btn');
+
+    inpButton?.addEventListener('click', () => {
+      // Small sync work so the interaction exceeds durationThreshold: 16 and
+      // is guaranteed to be captured. 30 ms is well under the 200 ms INP budget.
+      const start = performance.now();
+      while (performance.now() - start < 30) {
+        /* spin */
+      }
+      if (inpResult) {
+        inpResult.textContent = `click @ ${Math.round(performance.now())}ms`;
+      }
+    });
+
+    // Any key also produces a discrete interaction — but no artificial work,
+    // so a fast keydown will typically stay below 16 ms and not appear in INP.
+    window.addEventListener('keydown', (e) => {
+      if (inpResult) {
+        inpResult.textContent = `keydown "${e.key}" @ ${Math.round(performance.now())}ms`;
+      }
+    });
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+
+    if (!prefersReduced && isDesktop) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const lenis = new Lenis({
+        duration: 1.1,
+        smoothWheel: true,
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      const section = document.getElementById('pin-section');
+      if (section) {
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top top',
+          end: '+=250%',
+          pin: true,
+          scrub: 0.6,
+          anticipatePin: 1,
+        });
+      }
+
+      window.addEventListener('beforeunload', () => {
+        lenis.destroy();
+        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      });
+    } else {
+      const section = document.getElementById('pin-section');
+      if (section) {
+        section.style.minHeight = 'auto';
+      }
+    }
+  </script>
+</PocLayout>

@@ -1,0 +1,118 @@
+---
+import PocLayout from '../../layouts/PocLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<PocLayout title="PoC P3/P4 — Alpha video">
+  <h1>P3/P4 — Alpha video</h1>
+  <p class="lead">
+    <code>HEVC alpha (hvc1)</code> для Safari, <code>WebM VP9 alpha</code> для Chromium/Firefox.
+    Poster-first, <code>preload="none"</code>, <code>playsinline muted loop</code>, пауза по
+    <code>visibilitychange</code> и <code>IntersectionObserver</code>.
+  </p>
+
+  <div class="video-stage checker">
+    <video
+      id="alpha-video"
+      class="alpha-video"
+      poster={`${base}poc/alpha-poster.svg`}
+      playsinline
+      muted
+      loop
+      preload="none"
+      width="640"
+      height="360"
+    >
+      <source src={`${base}poc/alpha-hevc.mp4`} type='video/mp4; codecs="hvc1"' />
+      <source src={`${base}poc/alpha-vp9.webm`} type='video/webm; codecs="vp9"' />
+      Ваш браузер не поддерживает видео.
+    </video>
+  </div>
+
+  <p id="video-status" class="status" aria-live="polite"></p>
+  <pre id="poc-metrics-output" class="metrics" aria-live="polite"></pre>
+
+  <style>
+    .lead {
+      max-width: 68ch;
+      color: var(--color-text-secondary);
+    }
+
+    .video-stage {
+      position: relative;
+      width: min(640px, 100%);
+      margin-block: 2rem;
+      border: 1px solid var(--color-border-default);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .checker {
+      background-image:
+        linear-gradient(45deg, #171a20 25%, transparent 25%),
+        linear-gradient(-45deg, #171a20 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #171a20 75%),
+        linear-gradient(-45deg, transparent 75%, #171a20 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      background-color: #0a0b0e;
+    }
+
+    .alpha-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: transparent;
+    }
+
+    .status {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    .metrics {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid var(--color-border-default);
+      border-radius: 12px;
+      background: var(--color-inset);
+      color: var(--color-text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+  </style>
+
+  <script>
+    import { startPocMetrics } from '../../scripts/poc-metrics';
+
+    const video = document.getElementById('alpha-video') as HTMLVideoElement | null;
+    const status = document.getElementById('video-status');
+
+    if (video && status) {
+      const canHevc = video.canPlayType('video/mp4; codecs="hvc1"');
+      const canVp9 = video.canPlayType('video/webm; codecs="vp9"');
+      status.textContent = `canPlayType HEVC: "${canHevc}" | VP9: "${canVp9}"`;
+    }
+
+    startPocMetrics('poc-metrics-output');
+
+    document.addEventListener('visibilitychange', () => {
+      if (!video) return;
+      if (document.hidden) video.pause();
+    });
+
+    if (video && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) video.pause();
+          }
+        },
+        { threshold: 0.1 },
+      );
+      io.observe(video);
+    }
+  </script>
+</PocLayout>

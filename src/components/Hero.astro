@@ -1,0 +1,213 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <canvas id="hero-particles" class="hero__particles" aria-hidden="true"></canvas>
+
+  <div class="hero__star" aria-hidden="true">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <radialGradient id="hero-star-fill" cx="32%" cy="28%" r="80%">
+          <stop offset="0%" stop-color="#F5F5F7" stop-opacity="0.20" />
+          <stop offset="45%" stop-color="#8AB4FF" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#050507" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <polygon
+        points="100,12 118,82 188,100 118,118 100,188 82,118 12,100 82,82"
+        fill="url(#hero-star-fill)"
+        stroke="rgba(255,255,255,0.08)"
+        stroke-width="0.6"
+      />
+      <polygon
+        points="100,40 108,92 160,100 108,108 100,160 92,108 40,100 92,92"
+        fill="rgba(245,245,247,0.06)"
+      />
+    </svg>
+  </div>
+
+  <div class="container hero__inner">
+    <h1 id="hero-title" class="hero__title">
+      <span class="hero__line"><span>Сайты, которые выглядят дорого.</span></span>
+      <span class="hero__line"><span>Боты, которые работают круглосуточно.</span></span>
+    </h1>
+
+    <p class="hero__sub">
+      Я Сергей — частный веб-разработчик. Сайты, Telegram-боты и автоматизация заявок:
+      лично, от концепта до деплоя.
+    </p>
+
+    <div class="hero__cta">
+      <a
+        class="btn btn--primary"
+        href="https://t.me/sergey_oc"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Обсудить задачу в Telegram</a>
+      <a class="btn btn--secondary" href={`${base}#works`}>Смотреть работы ↓</a>
+    </div>
+
+    <p class="hero__micro">Отвечаю лично, обычно в течение дня. Без спама.</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    /* Fallback для браузеров без svh */
+    min-height: calc(85vh - 65px);
+    min-height: calc(85svh - 65px);
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 35%, rgba(110, 168, 255, 0.14), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 85% 15%, rgba(110, 168, 255, 0.10), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero__particles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero__star {
+    position: absolute;
+    top: clamp(1.5rem, 6vw, 4.5rem);
+    right: clamp(1rem, 4vw, 3rem);
+    z-index: 0;
+    width: clamp(120px, 18vw, 260px);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__title {
+    margin: 0 0 1.25rem;
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 7vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
+  }
+
+  .hero__line {
+    display: block;
+    overflow: hidden;
+    /* Micro-padding to avoid clipping descenders like «у» when translated */
+    padding-block: 0.06em;
+  }
+
+  .hero__line > span {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* Initial hidden state only when JS is available (progressive enhancement) */
+  :global(html.js) .hero__line > span {
+    transform: translateY(110%);
+  }
+
+    .hero__sub {
+    margin: 0 0 2rem;
+    max-width: 52ch;
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: var(--text-base);
+    text-decoration: none;
+    transition:
+      background var(--duration-micro) var(--ease-out),
+      color var(--duration-micro) var(--ease-out),
+      border-color var(--duration-micro) var(--ease-out),
+      transform var(--duration-micro) var(--ease-out);
+  }
+
+  .btn--primary {
+    background: var(--color-cta-bg);
+    color: var(--color-cta-text);
+  }
+
+  .btn--primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-cta-text);
+  }
+
+  .btn--secondary {
+    background: transparent;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-default);
+  }
+
+  .btn--secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .hero__micro {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero__star {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .hero__line > span {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { initHeroReveal } from '../scripts/hero-reveal';
+  initHeroReveal();
+</script>

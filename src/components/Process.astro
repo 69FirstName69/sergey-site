@@ -1,0 +1,271 @@
+---
+interface Step {
+  num: string;
+  title: string;
+  desc: string;
+}
+
+const steps: Step[] = [
+  {
+    num: '01',
+    title: 'Разбор',
+    desc: 'Обсуждаем задачу, фиксирую смету и срок в переписке.',
+  },
+  {
+    num: '02',
+    title: 'Концепт',
+    desc: 'Показываю первый экран и концепт до основной оплаты.',
+  },
+  {
+    num: '03',
+    title: 'Сборка',
+    desc: 'Пишу код, проверяю на устройствах.',
+  },
+  {
+    num: '04',
+    title: 'Сдача + 30 дней',
+    desc: 'Передаю исходники и доступы, 30 дней поддержки.',
+  },
+];
+---
+
+<section id="process" class="process" aria-labelledby="process-title">
+  <div class="container">
+    <header class="process__head">
+      <p class="process__eyebrow">Процесс</p>
+      <h2 id="process-title" class="process__title">Четыре шага. Без сюрпризов.</h2>
+      <p class="process__lead">
+        От разбора до сдачи — фиксированная смета и срок в переписке.
+      </p>
+    </header>
+  </div>
+
+  <div class="process__stage" data-process-stage>
+    <div class="container process__inner">
+      <div class="process__visual" aria-hidden="true">
+        <svg
+          class="process__svg"
+          viewBox="0 0 1000 300"
+          preserveAspectRatio="xMidYMid meet"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M125,150 Q250,20 375,150"
+            pathLength="1"
+            data-line="1"
+            class="process__path"
+          />
+          <path
+            d="M375,150 Q500,280 625,150"
+            pathLength="1"
+            data-line="2"
+            class="process__path"
+          />
+          <path
+            d="M625,150 Q750,20 875,150"
+            pathLength="1"
+            data-line="3"
+            class="process__path"
+          />
+          <circle cx="125" cy="150" r="8" data-node="1" class="process__node" />
+          <circle cx="375" cy="150" r="8" data-node="2" class="process__node" />
+          <circle cx="625" cy="150" r="8" data-node="3" class="process__node" />
+          <circle cx="875" cy="150" r="8" data-node="4" class="process__node" />
+        </svg>
+      </div>
+
+      <ol class="process__steps">
+        {steps.map((step, i) => (
+          <li class="step" data-step={String(i + 1)}>
+            <span class="step__num">{step.num}</span>
+            <h3 class="step__title">{step.title}</h3>
+            <p class="step__desc">{step.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    padding-block: clamp(4rem, 10vw, 8rem) 0;
+  }
+
+  .process__head {
+    max-width: 62ch;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .process__eyebrow {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .process__title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .process__lead {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .process__stage {
+    position: relative;
+    padding-block: 2rem clamp(3rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 1024px) {
+    .process__stage {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding-block: 0;
+    }
+  }
+
+  .process__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .process__visual {
+    width: 100%;
+  }
+
+  .process__svg {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin-inline: auto;
+    display: block;
+  }
+
+  .process__path {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .process__node {
+    fill: var(--color-accent);
+    stroke: var(--color-canvas);
+    stroke-width: 3;
+  }
+
+  .process__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .process__steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .process__steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .step {
+    padding: 1.25rem 1.25rem 1.5rem;
+    border-radius: 16px;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-subtle);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      background var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .step:hover {
+      border-color: var(--color-border-default);
+      background: var(--color-raised);
+    }
+  }
+
+  .step__num {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(110, 168, 255, 0.14);
+    color: var(--color-accent-text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .step__title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+  }
+
+  .step__desc {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Initial hidden states — only desktop, JS, no reduced motion */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    :global(html.js) .process__path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    :global(html.js) .process__node {
+      opacity: 0;
+    }
+
+    :global(html.js) .step {
+      opacity: 0;
+      transform: translateY(20px);
+      will-change: transform, opacity;
+    }
+  }
+
+  /* Mobile sequential reveal: hidden initial + IO triggers .is-visible */
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    :global(html.js) .step {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 450ms var(--ease-out),
+        transform 450ms var(--ease-out);
+    }
+
+    :global(html.js) .step.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

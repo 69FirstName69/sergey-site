@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0C0E12"/>
+  <rect x="1" y="1" width="638" height="358" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+  <text x="320" y="170" text-anchor="middle" fill="#A8C7FA" font-family="monospace" font-size="22">
+    alpha-video poster
+  </text>
+  <text x="320" y="205" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="monospace" font-size="14">
+    HEVC hvc1 / VP9 webm
+  </text>
+</svg>

@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import photoSergey from '../assets/sergey.jpg';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="container about__inner">
+    <div class="about__portrait">
+      <Image
+        src={photoSergey}
+        alt="Сергей, веб-разработчик"
+        width={800}
+        height={1000}
+        fit="cover"
+        position="center"
+        loading="lazy"
+        decoding="async"
+        class="about__photo"
+      />
+    </div>
+
+    <div class="about__body">
+      <p class="about__eyebrow">About</p>
+      <h2 id="about-title" class="about__title">Я Сергей.</h2>
+      <p class="about__text">
+        Делаю сайты, ботов и автоматизацию сам — от идеи до деплоя. Без команды и
+        менеджеров: вы общаетесь напрямую с тем, кто пишет код. Этот сайт я собрал
+        вручную — он и есть моя визитка.
+      </p>
+
+      <div class="about__links">
+        <a
+          class="about__link about__link--primary"
+          href="https://t.me/sergey_oc"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Telegram</a>
+
+        <button
+          class="about__link about__link--copy"
+          type="button"
+          data-copy-email
+          aria-label="Скопировать email sereoenely777@gmail.com в буфер обмена"
+        >
+          <svg
+            class="about__link-icon"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="9" y="9" width="12" height="12" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span data-copy-email-text>Скопировать email</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .about__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .about__inner {
+      grid-template-columns: minmax(0, 320px) 1fr;
+    }
+  }
+
+  .about__portrait {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    isolation: isolate;
+  }
+
+  .about__portrait::before {
+    content: '';
+    position: absolute;
+    inset: -24px;
+    z-index: 0;
+    border-radius: 30px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(110, 168, 255, 0.16) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  .about__photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+    border: 1px solid var(--color-border-default);
+  }
+
+  .about__eyebrow {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .about__title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .about__text {
+    margin: 0 0 1.75rem;
+    max-width: 60ch;
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .about__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .about__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-default);
+    background: transparent;
+    color: var(--color-text-primary);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-micro) var(--ease-out),
+      color var(--duration-micro) var(--ease-out),
+      background var(--duration-micro) var(--ease-out);
+  }
+
+  .about__link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .about__link--primary {
+    background: var(--color-cta-bg);
+    color: var(--color-cta-text);
+    border-color: transparent;
+  }
+
+  .about__link--primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-cta-text);
+  }
+
+  .about__link--copy[data-copied] {
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .about__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .about__link-icon {
+    flex-shrink: 0;
+  }
+</style>

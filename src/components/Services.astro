@@ -1,0 +1,345 @@
+---
+interface ServiceItem {
+  title: string;
+  desc: string;
+  icon: string;
+}
+
+interface ServiceGroup {
+  key: string;
+  title: string;
+  subtitle: string;
+  items: ServiceItem[];
+  className: string;
+}
+
+const icon = (body: string): string =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+
+const groups: ServiceGroup[] = [
+  {
+    key: 'sites',
+    title: 'Сайты',
+    subtitle: 'Лендинги и полноценные сайты',
+    className: 'service-group--sites',
+    items: [
+      {
+        title: 'Лендинги-презентации услуг',
+        desc: 'Один экран-продажа: оффер, структура, CTA.',
+        icon: icon(`
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <line x1="7" y1="14" x2="14" y2="14"/>
+          <line x1="7" y1="17" x2="11" y2="17"/>
+        `),
+      },
+      {
+        title: 'Полноценные сайты',
+        desc: 'Многостраничник: структура, блог, каталог, формы.',
+        icon: icon(`
+          <rect x="3" y="3" width="8" height="8" rx="1"/>
+          <rect x="13" y="3" width="8" height="8" rx="1"/>
+          <rect x="3" y="13" width="8" height="8" rx="1"/>
+          <rect x="13" y="13" width="8" height="8" rx="1"/>
+        `),
+      },
+    ],
+  },
+  {
+    key: 'bots',
+    title: 'Боты и автоматизация',
+    subtitle: 'Telegram-боты, Mini Apps, заявки',
+    className: 'service-group--bots',
+    items: [
+      {
+        title: 'Telegram-боты',
+        desc: 'Автоответы, заявки, уведомления, меню.',
+        icon: icon(`
+          <rect x="4" y="8" width="16" height="12" rx="2"/>
+          <line x1="9" y1="13" x2="9" y2="15"/>
+          <line x1="15" y1="13" x2="15" y2="15"/>
+          <line x1="12" y1="4" x2="12" y2="8"/>
+          <circle cx="12" cy="3" r="1"/>
+        `),
+      },
+      {
+        title: 'Telegram Mini Apps',
+        desc: 'Веб-приложение внутри Telegram.',
+        icon: icon(`
+          <rect x="6" y="3" width="12" height="18" rx="2"/>
+          <circle cx="12" cy="18" r="0.5"/>
+          <line x1="9" y1="8" x2="15" y2="8"/>
+          <line x1="9" y1="11" x2="15" y2="11"/>
+        `),
+      },
+      {
+        title: 'Автоматизация заявок',
+        desc: 'Приём, распределение, уведомления.',
+        icon: icon(`
+          <circle cx="6" cy="6" r="2"/>
+          <circle cx="18" cy="6" r="2"/>
+          <circle cx="12" cy="18" r="2"/>
+          <line x1="8" y1="6" x2="16" y2="6"/>
+          <line x1="7" y1="8" x2="11" y2="16"/>
+          <line x1="17" y1="8" x2="13" y2="16"/>
+        `),
+      },
+    ],
+  },
+  {
+    key: 'revive',
+    title: 'Реанимация сайта',
+    subtitle: 'Переделка, исправление, доработка',
+    className: 'service-group--revive',
+    items: [
+      {
+        title: 'Переделка сайта',
+        desc: 'Пересборка визуала и структуры.',
+        icon: icon(`
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 4 21 10 15 10"/>
+        `),
+      },
+      {
+        title: 'Исправление сайта',
+        desc: 'Чиню баги, вёрстку, скорость.',
+        icon: icon(`
+          <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z"/>
+        `),
+      },
+      {
+        title: 'Доработка сайта',
+        desc: 'Добавляю новые блоки и функции.',
+        icon: icon(`
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        `),
+      },
+    ],
+  },
+];
+---
+
+<section id="services" class="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="services__head">
+      <p class="services__eyebrow">Услуги</p>
+      <h2 id="services-title" class="services__title">
+        <span class="services__title-tail">Три направления.</span>
+        <span class="services__title-tail">Один исполнитель.</span>
+        <span class="services__title-tail services__title-tail--accent">Ноль посредников.</span>
+      </h2>
+    </header>
+
+    <div class="services__grid">
+      {groups.map((group) => (
+        <article class={`service-group ${group.className}`}>
+          <div class="service-group__head">
+            <h3 class="service-group__title">{group.title}</h3>
+            <p class="service-group__subtitle">{group.subtitle}</p>
+          </div>
+
+          <ul class="service-group__items">
+            {group.items.map((item) => (
+              <li class="service-item">
+                <span class="service-item__icon" set:html={item.icon} />
+                <div class="service-item__body">
+                  <h4 class="service-item__title">{item.title}</h4>
+                  <p class="service-item__desc">{item.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .services__head {
+    max-width: 62ch;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .services__eyebrow {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .services__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    text-wrap: balance;
+  }
+
+  /* Each phrase stays on one line: «Ноль» не отрывается от «посредников.» */
+  .services__title-tail {
+    display: inline-block;
+    white-space: nowrap;
+    margin-right: 0.3em;
+  }
+
+  .services__title-tail:last-child {
+    margin-right: 0;
+  }
+
+  .services__title-tail--accent {
+    color: var(--color-accent-text);
+  }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .services__grid {
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-group--bots {
+      grid-column: span 7;
+    }
+
+    .service-group--sites {
+      grid-column: span 5;
+    }
+
+    .service-group--revive {
+      grid-column: span 12;
+    }
+  }
+
+  .service-group {
+    position: relative;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: 20px;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-subtle);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      background var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .service-group:hover {
+      border-color: var(--color-border-default);
+      background: var(--color-raised);
+    }
+  }
+
+  .service-group__head {
+    margin-bottom: 1.5rem;
+  }
+
+  .service-group__title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+  }
+
+  .service-group__subtitle {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .service-group__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .service-group--revive .service-group__items {
+      flex-direction: row;
+      gap: 1.25rem;
+    }
+
+    .service-group--revive .service-item {
+      flex: 1;
+    }
+  }
+
+  .service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: border-color var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .service-item:hover {
+      border-color: var(--color-border-subtle);
+    }
+  }
+
+  .service-item__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--color-inset);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-accent-text);
+  }
+
+  .service-item__icon :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .service-item__body {
+    min-width: 0;
+  }
+
+  .service-item__title {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .service-item__desc {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* On very narrow viewports — release nowrap so heading doesn't overflow */
+  @media (max-width: 380px) {
+    .services__title-tail {
+      white-space: normal;
+      display: inline;
+    }
+  }
+</style>

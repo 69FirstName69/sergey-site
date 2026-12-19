@@ -1,0 +1,98 @@
+---
+---
+
+<aside
+  id="toast"
+  class="toast"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+>
+  <span class="toast__icon" aria-hidden="true">✓</span>
+  <span class="toast__message" data-toast-message></span>
+</aside>
+
+<style>
+  .toast {
+    position: fixed;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    z-index: var(--z-toast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    background: var(--color-raised);
+    border: 1px solid var(--color-border-default);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    max-width: calc(100vw - 2rem);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .toast__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(110, 168, 255, 0.18);
+    color: var(--color-accent-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .toast__message {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const toast = document.getElementById('toast');
+  const messageEl = toast?.querySelector<HTMLElement>('[data-toast-message]');
+
+  if (toast && messageEl) {
+    let hideTimer = 0;
+
+    const show = (message: string): void => {
+      window.clearTimeout(hideTimer);
+      messageEl.textContent = message;
+      toast.classList.add('is-visible');
+      hideTimer = window.setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 2500);
+    };
+
+    const onToast = (e: Event): void => {
+      const ce = e as CustomEvent<{ message?: string }>;
+      const message = ce.detail?.message || '';
+      if (!message) return;
+      show(message);
+    };
+
+    window.addEventListener('toast', onToast);
+  }
+</script>

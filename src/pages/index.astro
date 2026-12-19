@@ -1,66 +1,49 @@
 ---
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Portfolio from '../components/Portfolio.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import About from '../components/About.astro';
+import Guarantees from '../components/Guarantees.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <div class="container">
-      <h1>Сайты, которые выглядят дорого.<br />Боты, которые работают круглосуточно.</h1>
-      <p class="sub">
-        Я Сергей — частный веб-разработчик. Сайты, Telegram-боты и автоматизация заявок:
-        лично, от концепта до деплоя.
-      </p>
-      <div class="cta-row">
-        <a href="https://t.me/sergey_oc" class="cta-primary" target="_blank" rel="noopener noreferrer">
-          Обсудить задачу в Telegram
-        </a>
-        <a href="#works" class="cta-secondary">Смотреть работы ↓</a>
-      </div>
-    </div>
-  </section>
+  <Hero />
+  <Portfolio />
+  <Services />
+  <Process />
+  <About />
+  <Guarantees />
+  <Faq />
+  <FinalCta />
 </BaseLayout>
 
-<style>
-  .hero {
-    padding-block: clamp(4rem, 12vw, 9rem) 3rem;
+
+<script>
+  import { startHeroParticles } from '../scripts/hero-particles';
+  import { initPortfolioPreviews } from '../scripts/portfolio-preview';
+  import { initSmoothScroll } from '../scripts/smooth-scroll';
+  import { initProcessScroll } from '../scripts/process-scroll';
+  import { initCountUp } from '../scripts/count-up';
+  import { initFaq } from '../scripts/faq-accordion';
+
+  initSmoothScroll();
+  initProcessScroll();
+  initCountUp();
+  initFaq();
+
+  if ('requestIdleCallback' in window) {
+    (window as unknown as {
+      requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
+    }).requestIdleCallback(() => startHeroParticles('hero-particles'), { timeout: 1500 });
+  } else {
+    window.setTimeout(() => startHeroParticles('hero-particles'), 400);
   }
 
-  .hero h1 {
-    margin: 0 0 1.25rem;
-    font-family: var(--font-display);
-    font-size: clamp(2.25rem, 7vw, 4.5rem);
-    line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-tight);
-    max-width: 16ch;
-  }
-
-  .sub {
-    margin: 0 0 2rem;
-    max-width: 52ch;
-    color: var(--color-text-secondary);
-    font-size: var(--text-lg);
-  }
-
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .cta-primary {
-    padding: 0.85rem 1.25rem;
-    background: var(--color-cta-bg);
-    color: var(--color-cta-text);
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .cta-secondary {
-    padding: 0.85rem 1.25rem;
-    border: 1px solid var(--color-border-default);
-    border-radius: 999px;
-    color: var(--color-text-primary);
-    text-decoration: none;
-  }
-</style>
+  initPortfolioPreviews();
+</script>

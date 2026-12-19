@@ -1,0 +1,399 @@
+---
+import { Image } from 'astro:assets';
+import imgAether from '../assets/work-aether.png';
+import imgLunar from '../assets/work-lunar.png';
+import imgAtelier from '../assets/work-atelier.png';
+
+interface Project {
+  slug: string;
+  title: string;
+  description: string;
+  points: string[];
+  url: string;
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+const projects: Project[] = [
+  {
+    slug: 'aether',
+    title: 'AETHER DETAIL LAB',
+    description:
+      'Тёмный техно-детейлинг: live-телеметрия, слайдер «до/после», процесс в 4 этапа, техно-типографика.',
+    points: [
+      'Live-телеметрия состояния авто',
+      'Слайдер «до/после» обработки',
+      'Техно-типографика + процесс из 4 этапов',
+    ],
+    url: 'https://69firstname69.github.io/AETHER-DETAIL-LAB/',
+    image: imgAether,
+    imageAlt: 'Скриншот концепта Aether Detail Lab',
+  },
+  {
+    slug: 'lunar',
+    title: 'LUNAR ATLAS',
+    description:
+      'Интерактивный лунный атлас: 8 фаз Луны, схема освещения, таймлайн миссий 1959–1972.',
+    points: [
+      '8 фаз Луны + схема освещения',
+      'Таймлайн миссий 1959–1972',
+      'Интерактив по каждой фазе',
+    ],
+    url: 'https://69firstname69.github.io/lunar_atlas/',
+    image: imgLunar,
+    imageAlt: 'Скриншот концепта Lunar Atlas',
+  },
+  {
+    slug: 'atelier',
+    title: 'ATELIER COFFEE',
+    description:
+      'EN editorial-лендинг кофейного ателье: журнальная типографика, табы дегустации, галерея.',
+    points: [
+      'Журнальная editorial-типографика',
+      'Табы дегустационных профилей',
+      'Галерея-грид с ленивой загрузкой',
+    ],
+    url: 'https://69firstname69.github.io/Atelier-Coffee/',
+    image: imgAtelier,
+    imageAlt: 'Скриншот концепта Atelier Coffee',
+  },
+];
+---
+
+<section id="works" class="portfolio" aria-labelledby="portfolio-title">
+  <div class="container">
+    <header class="portfolio__head">
+      <p class="portfolio__eyebrow">Портфолио</p>
+      <h2 id="portfolio-title" class="portfolio__title">Демо-концепты, не клиентские кейсы</h2>
+      <p class="portfolio__lead">
+        Три концепта, которые я собрал, чтобы показать визуальный уровень.
+        Каждый — с бейджем «концепт», без выдуманных метрик и клиентов.
+      </p>
+    </header>
+
+    <div class="portfolio__grid">
+      {projects.map((p) => (
+        <article
+          class="card"
+          data-preview-url={p.url}
+          data-preview-title={p.title}
+          data-slug={p.slug}
+        >
+          <div class="card__glow" aria-hidden="true"></div>
+          <svg class="card__border" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect
+              x="0.4"
+              y="0.4"
+              width="99.2"
+              height="99.2"
+              pathLength={1}
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+
+          <div class="card__preview">
+            <span class="card__badge">концепт</span>
+            <Image
+              src={p.image}
+              alt={p.imageAlt}
+              width={1200}
+              height={750}
+              fit="cover"
+              position="top"
+              loading="lazy"
+              decoding="async"
+              class="card__shot"
+            />
+          </div>
+
+          <div class="card__body">
+            <h3 class="card__title">{p.title}</h3>
+            <p class="card__description">{p.description}</p>
+            <ul class="card__points">
+              {p.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <div class="card__actions">
+              <a
+                class="card__link"
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >Открыть сайт ↗</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio {
+    padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+    position: relative;
+  }
+
+  .portfolio__head {
+    max-width: 62ch;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .portfolio__eyebrow {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .portfolio__title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .portfolio__lead {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .portfolio__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .portfolio__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .portfolio__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-subtle);
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      background var(--duration-base) var(--ease-out);
+  }
+
+  /* Glow sits above the screenshot (z 1) but below the iframe (also z 1 —
+     paints after in DOM) and border/badge. Visible on hover when image shows. */
+  .card__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 70% 55% at 50% 45%,
+      rgba(110, 168, 255, 0.22),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out);
+    will-change: opacity;
+  }
+
+  .card__border {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card__border rect {
+    fill: none;
+    stroke: var(--color-border-strong);
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card__preview {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-inset);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .card__shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    z-index: 0;
+    display: block;
+  }
+
+  .card__badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 3;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(5, 5, 7, 0.7);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card__iframe {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out);
+    background: #050507;
+  }
+
+  .card__body {
+    position: relative;
+    z-index: 1;
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+  }
+
+  .card__description {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+  .card__points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .card__points li {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  .card__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    opacity: 0.7;
+  }
+
+  .card__actions {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .card__link {
+    color: var(--color-accent-text);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .card__link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .card__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      border-color: var(--color-border-default);
+      background: var(--color-raised);
+    }
+
+    .card:hover .card__glow {
+      opacity: 1;
+    }
+
+    .card:hover .card__border rect {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .card:focus-within {
+    border-color: var(--color-border-default);
+    background: var(--color-raised);
+  }
+
+  .card:focus-within .card__glow {
+    opacity: 1;
+  }
+
+  .card:focus-within .card__border rect {
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card__border rect {
+      transition: none;
+    }
+
+    .card__glow {
+      transition: none;
+    }
+
+    .card__iframe {
+      transition: none;
+    }
+  }
+</style>

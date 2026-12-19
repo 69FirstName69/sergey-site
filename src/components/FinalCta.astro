@@ -1,0 +1,230 @@
+---
+---
+
+<section id="contact" class="final-cta" aria-labelledby="final-cta-title">
+  <div class="container">
+    <div class="final-cta__card">
+      <p class="final-cta__eyebrow">Готовы?</p>
+      <h2 id="final-cta-title" class="final-cta__title">Начнём с концепта.</h2>
+      <p class="final-cta__sub">
+        Студийный визуал — без студийного ценника. Сначала концепт, потом оплата.
+      </p>
+
+      <div class="final-cta__actions">
+        <a
+          class="final-cta__btn final-cta__btn--primary"
+          href="https://t.me/sergey_oc"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Обсудить задачу в Telegram</a>
+
+        <button
+          class="final-cta__btn final-cta__btn--secondary"
+          type="button"
+          data-copy-email
+          aria-label="Скопировать email sereoenely777@gmail.com в буфер обмена"
+        >
+          <svg
+            class="final-cta__btn-icon"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="9" y="9" width="12" height="12" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span data-copy-email-text>Скопировать email</span>
+        </button>
+      </div>
+
+      <p class="final-cta__micro">
+        Отвечаю лично, обычно в течение дня. Без спама.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .final-cta__card {
+    position: relative;
+    padding: clamp(2rem, 5vw, 4rem);
+    border-radius: 24px;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-subtle);
+    isolation: isolate;
+    text-align: center;
+  }
+
+  .final-cta__card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--angle, 0deg),
+      transparent 0%,
+      rgba(110, 168, 255, 0.35) 15%,
+      rgba(138, 180, 255, 0.85) 30%,
+      transparent 50%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes conic-spin {
+    to {
+      --angle: 360deg;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .final-cta__card:hover::before {
+      opacity: 1;
+      animation: conic-spin 4s linear infinite;
+    }
+  }
+
+  .final-cta__eyebrow {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .final-cta__title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .final-cta__sub {
+    margin: 0 auto 2rem;
+    max-width: 52ch;
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .final-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .final-cta__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.35rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: var(--text-base);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background var(--duration-micro) var(--ease-out),
+      color var(--duration-micro) var(--ease-out),
+      border-color var(--duration-micro) var(--ease-out),
+      transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .final-cta__btn--primary {
+    background: var(--color-cta-bg);
+    color: var(--color-cta-text);
+    border: 0;
+  }
+
+  .final-cta__btn--primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-cta-text);
+  }
+
+  .final-cta__btn--secondary {
+    background: transparent;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-default);
+  }
+
+  .final-cta__btn--secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .final-cta__btn--secondary[data-copied] {
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .final-cta__btn:active {
+    transform: scale(0.96);
+  }
+
+  .final-cta__btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .final-cta__btn-icon {
+    flex-shrink: 0;
+  }
+
+  .final-cta__micro {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .final-cta__card:hover::before {
+      animation: none;
+    }
+
+    .final-cta__btn {
+      transition:
+        background var(--duration-micro) var(--ease-out),
+        color var(--duration-micro) var(--ease-out),
+        border-color var(--duration-micro) var(--ease-out);
+    }
+
+    .final-cta__btn:active {
+      transform: none;
+    }
+  }
+</style>
