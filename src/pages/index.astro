@@ -1,13 +1,10 @@
 ---
-import Faq from '../components/Faq.astro';
-import FinalCta from '../components/FinalCta.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Portfolio from '../components/Portfolio.astro';
 import Services from '../components/Services.astro';
 import Process from '../components/Process.astro';
 import About from '../components/About.astro';
-import Guarantees from '../components/Guarantees.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 ---
@@ -18,11 +15,9 @@ import FinalCta from '../components/FinalCta.astro';
   <Services />
   <Process />
   <About />
-  <Guarantees />
   <Faq />
   <FinalCta />
 </BaseLayout>
-
 
 <script>
   import { startHeroParticles } from '../scripts/hero-particles';
@@ -30,20 +25,18 @@ import FinalCta from '../components/FinalCta.astro';
   import { initSmoothScroll } from '../scripts/smooth-scroll';
   import { initProcessScroll } from '../scripts/process-scroll';
   import { initCountUp } from '../scripts/count-up';
-  import { initFaq } from '../scripts/faq-accordion';
 
   initSmoothScroll();
   initProcessScroll();
   initCountUp();
-  initFaq();
 
   if ('requestIdleCallback' in window) {
-    (window as unknown as {
-      requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
-    }).requestIdleCallback(() => startHeroParticles('hero-particles'), { timeout: 1500 });
+    requestIdleCallback(() => startHeroParticles('hero-particles'), { timeout: 1500 });
   } else {
-    window.setTimeout(() => startHeroParticles('hero-particles'), 400);
+    setTimeout(() => startHeroParticles('hero-particles'), 400);
   }
 
   initPortfolioPreviews();
+
+  document.querySelectorAll<HTMLElement>('.card').forEach((el) => el.setAttribute('data-draw-on', ''));
 </script>
